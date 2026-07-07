@@ -1,12 +1,371 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OmniOPSD</title>
-  </head>
-  <body>
-    <h1>OmniOPSD</h1>
-    test
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OmniOPSD: Rationale-Privileged On-Policy Self-Distillation for Affective Computing</title>
+  <meta name="description" content="OmniOPSD — a Rationale-Privileged On-Policy Self-Distillation framework that uses frontier-generated rationales as teacher-side privileged evidence for affective computing. State-of-the-art on MER-UniBench (84.19)." />
+  <meta name="keywords" content="OmniOPSD, on-policy self-distillation, affective computing, multimodal large language models, emotion recognition, MER-UniBench, privileged information" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OmniOPSD: Rationale-Privileged On-Policy Self-Distillation for Affective Computing" />
+  <meta property="og:description" content="Frontier-generated rationales as teacher-side privileged evidence — dense token-level guidance on the student's own rollouts. New SOTA on MER-UniBench (84.19)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://omniopsd.github.io/static/images/omniopsd_overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312305a'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23e8792b'%3EO%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="static/css/index.css" />
+</head>
+<body>
+
+  <!-- ================= Navbar ================= -->
+  <nav class="nav-omni">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Omni<span class="dot">OPSD</span></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#framework">Framework</a>
+        <a href="#results">Results</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#bibtex">BibTeX</a>
+        <a href="https://github.com/ZebangCheng/OmniOPSD" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= Hero ================= -->
+  <header class="hero-omni" id="top">
+    <div class="hero-inner">
+      <span class="venue-tag">Preprint &middot; 2026</span>
+      <h1 class="publication-title">
+        <span class="title-omni">OmniOPSD</span>: Rationale-Privileged On-Policy<br class="is-hidden-mobile" />
+        Self-Distillation for Affective Computing
+      </h1>
+      <p class="publication-tagline">
+        Frontier-generated rationales as teacher-side <b>privileged evidence</b> — not imitation targets —
+        for dense, label-free token-level guidance.
+      </p>
+
+      <div class="publication-authors">
+        <span class="author-block"><a href="https://zebangcheng.github.io/" target="_blank" rel="noopener">Zebang Cheng</a><sup>*,1,2</sup>,</span>
+        <span class="author-block">Shuimu Chen<sup>*,3</sup>,</span>
+        <span class="author-block">Boxue Yang<sup>*,4</sup>,</span>
+        <span class="author-block">Yuanshen Guan<sup>5</sup>,</span>
+        <span class="author-block">Jingyi Chen<sup>1,6</sup>,</span>
+        <span class="author-block">Zheng Lian<sup>7</sup>,</span>
+        <span class="author-block">Xiaojiang Peng<sup>6</sup>,</span>
+        <span class="author-block">Fei Ma<sup>&dagger;,2</sup>,</span>
+        <span class="author-block">LaiZhong Cui<sup>&dagger;,1</sup>,</span>
+        <span class="author-block">Qi Tian<sup>2</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <sup>1</sup>Shenzhen University &nbsp;
+        <sup>2</sup>Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ) &nbsp;
+        <sup>3</sup>Tsinghua University<br />
+        <sup>4</sup>Shanghai Jiao Tong University &nbsp;
+        <sup>5</sup>University of Science and Technology of China &nbsp;
+        <sup>6</sup>Shenzhen Technology University &nbsp;
+        <sup>7</sup>Tongji University
+      </div>
+      <div class="marks">
+        <span class="star">*</span> Equal contribution &nbsp;&nbsp;
+        <span class="dag">&dagger;</span> Corresponding authors
+      </div>
+
+      <div class="publication-links">
+        <a class="link-btn arxiv" href="https://arxiv.org/abs/2606.15920" target="_blank" rel="noopener">
+          <i class="ai ai-arxiv"></i><span>arXiv</span>
+        </a>
+        <a class="link-btn" href="https://arxiv.org/pdf/2606.15920" target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i><span>Paper</span>
+        </a>
+        <a class="link-btn code" href="https://github.com/ZebangCheng/OmniOPSD" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i><span>Code</span>
+        </a>
+        <a class="link-btn" href="#bibtex">
+          <i class="fas fa-quote-right"></i><span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Teaser / Overview ================= -->
+  <section class="section-omni" id="framework">
+    <div class="wrap">
+      <div class="figure-card">
+        <img src="static/images/omniopsd_overview.png" alt="OmniOPSD framework overview: a label-free student rollout and a training-only privileged teacher context share one Omni MLLM, coupled by a token-level on-policy self-distillation signal." />
+      </div>
+      <p class="figure-caption">
+        <b>Overview of OmniOPSD.</b> A single Omni-MLLM plays both roles. The <b>student</b> (blue) rolls out from a
+        <i>label-free</i> prompt; the <b>teacher</b> (orange), conditioned on training-only privileged information
+        (label, reference answer, optional rationale), re-scores the <i>same</i> tokens with no gradient. A token-level
+        JSD divergence distills the teacher into the student on-policy, with an optional task reward. At inference,
+        only the label-free student path is used.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= Abstract ================= -->
+  <section class="section-omni alt" id="abstract">
+    <div class="wrap-narrow">
+      <div class="section-kicker">Overview</div>
+      <h2 class="section-title">Abstract</h2>
+      <div class="section-rule"></div>
+      <p class="abstract-text">
+        Reinforcement learning for multimodal large language models (MLLMs) is often hindered by severe reward
+        sparsity in complex reasoning tasks. This challenge is particularly pronounced in human-centered scenarios
+        involving states, emotions, intentions, and behaviors, where heterogeneous multimodal signals and subjective
+        human factors make high-quality chain-of-thought (CoT) annotations expensive and difficult to obtain. Although
+        many multimodal datasets provide expert-annotated ground-truth labels, directly using these labels for
+        supervised fine-tuning may encourage shortcut learning and provides limited transparency for safety-critical
+        human&ndash;AI interaction. To address these limitations, we propose <b>OmniOPSD</b>, a <b>Rationale-Privileged
+        On-Policy Self-Distillation</b> framework that uses frontier-generated rationales as teacher-side privileged
+        evidence rather than student imitation targets. The student samples its own rollout from the original
+        multimodal input, while the rationale-privileged teacher scores the same tokens and provides dense token-level
+        supervision. Thus, the student learns on its own trajectory distribution without directly imitating
+        frontier-model completions, and inference requires no labels, rationales, CoT annotations, or closed-source
+        model access. Experiments on MER-UniBench show that OmniOPSD achieves state-of-the-art performance with an
+        average score of <b>84.19</b>, and ablations further support the value of rationale-privileged teacher guidance.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= Approach / Contributions ================= -->
+  <section class="section-omni">
+    <div class="wrap">
+      <div class="section-kicker">Key Idea</div>
+      <h2 class="section-title">Decoupling evidence from imitation</h2>
+      <div class="section-rule"></div>
+      <p class="abstract-text wrap-narrow" style="text-align:center;">
+        Frontier MLLMs can describe rich multimodal evidence, but their generated rationales are unverified outputs, not
+        gold reasoning. OmniOPSD keeps that evidence <b>on the teacher side</b> and keeps optimization
+        <b>on the student's own trajectories</b>.
+      </p>
+
+      <div class="idea-grid">
+        <div class="idea">
+          <div class="ic"><i class="fas fa-shield-halved"></i></div>
+          <h4>Rationale as privileged evidence</h4>
+          <p>Frontier-generated evidence-aware rationales condition a <b>local teacher</b> during training only. They are
+          never used as target sequences for the student, which separates <i>evidence acquisition</i> from
+          <i>policy learning</i>.</p>
+        </div>
+        <div class="idea">
+          <div class="ic"><i class="fas fa-arrows-spin"></i></div>
+          <h4>On-policy self-distillation</h4>
+          <p>The student samples its own completion; the rationale-privileged teacher re-scores the <b>same</b> tokens and
+          supplies dense token-level guidance via a generalized JSD objective. One local model, an EMA teacher &mdash;
+          no frontier logits.</p>
+        </div>
+        <div class="idea">
+          <div class="ic"><i class="fas fa-unlock-keyhole"></i></div>
+          <h4>Label-free at inference</h4>
+          <p>Supervision is computed entirely within a local model &mdash; no cross-tokenizer distillation and no
+          closed-source access. At test time the model sees only the original multimodal input.</p>
+        </div>
+      </div>
+
+      <p class="abstract-text wrap-narrow" style="text-align:center;margin-top:2.2rem;font-style:italic;color:#12305a;font-weight:600;">
+        &ldquo;In multimodal reasoning, knowing the answer is not knowing the evidence.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= Results ================= -->
+  <section class="section-omni alt" id="results">
+    <div class="wrap">
+      <div class="section-kicker">Main Results</div>
+      <h2 class="section-title">State of the art on MER-UniBench</h2>
+      <div class="section-rule"></div>
+
+      <div class="stat-row">
+        <div class="stat-card accent">
+          <div class="stat-num">84.19</div>
+          <div class="stat-label">MER-UniBench mean<br />(audio&ndash;video&ndash;text) &mdash; new SOTA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">+4.71</div>
+          <div class="stat-label">points over the strongest<br />tri-modal baseline</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3&nbsp;/&nbsp;3</div>
+          <div class="stat-label">best mean across all<br />modality settings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3B<span class="unit"> &amp; </span>7B</div>
+          <div class="stat-label">Qwen2.5-Omni backbones,<br />consistent gains</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="results">
+          <thead>
+            <tr>
+              <th rowspan="2">Model</th>
+              <th colspan="4">Sentiment</th>
+              <th colspan="4">Basic Emotion</th>
+              <th rowspan="2">Fine-grained</th>
+              <th rowspan="2">Mean</th>
+            </tr>
+            <tr class="sub">
+              <th>MOSI</th><th>MOSEI</th><th>SIMS</th><th>SIMS v2</th>
+              <th>MER23</th><th>MER24</th><th>MELD</th><th>IEMOCAP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="11">Input modality: Audio, Text</td></tr>
+            <tr><td class="model">OneLLM</td><td>64.01</td><td>54.09</td><td>63.39</td><td>61.98</td><td>25.52</td><td>17.21</td><td>28.32</td><td>33.44</td><td>22.25</td><td>41.14</td></tr>
+            <tr><td class="model">SECap</td><td>55.76</td><td>54.18</td><td>59.51</td><td>57.41</td><td>40.95</td><td>52.46</td><td>25.56</td><td>36.92</td><td>36.97</td><td>46.64</td></tr>
+            <tr><td class="model">PandaGPT</td><td>66.06</td><td>61.33</td><td>62.93</td><td>58.88</td><td>33.57</td><td>39.04</td><td>31.91</td><td>36.55</td><td>31.33</td><td>46.84</td></tr>
+            <tr><td class="model">Qwen-Audio</td><td>70.09</td><td>46.90</td><td>70.73</td><td>65.26</td><td>41.85</td><td>31.61</td><td>49.09</td><td>35.47</td><td>32.36</td><td>49.26</td></tr>
+            <tr><td class="model">SALMONN</td><td>81.00</td><td>67.03</td><td>68.69</td><td>65.93</td><td>55.53</td><td>45.38</td><td>45.62</td><td>46.84</td><td>45.00</td><td>57.89</td></tr>
+            <tr><td class="model">AffectGPT</td><td>83.46</td><td>80.74</td><td>82.99</td><td>83.75</td><td>72.94</td><td>73.41</td><td>56.63</td><td>55.68</td><td>59.98</td><td>72.18</td></tr>
+            <tr><td class="model">AffectGPT-R1</td><td>80.13</td><td>80.01</td><td>84.49</td><td>82.31</td><td class="best">81.69</td><td class="best">93.49</td><td>63.74</td><td>63.85</td><td class="best">65.49</td><td>77.24</td></tr>
+            <tr class="ours"><td class="model">OmniOPSD (Ours)</td><td class="best">88.90</td><td class="best">87.37</td><td class="best">87.14</td><td class="best">86.52</td><td>77.27</td><td>86.47</td><td class="best">71.06</td><td class="best">86.50</td><td>56.09</td><td class="best">80.81</td></tr>
+
+            <tr class="group"><td colspan="11">Input modality: Video, Text</td></tr>
+            <tr><td class="model">Otter</td><td>52.89</td><td>50.44</td><td>57.56</td><td>53.12</td><td>16.41</td><td>14.65</td><td>22.57</td><td>29.08</td><td>16.63</td><td>34.82</td></tr>
+            <tr><td class="model">Video-LLaVA</td><td>56.37</td><td>61.64</td><td>53.28</td><td>57.45</td><td>36.93</td><td>30.25</td><td>30.73</td><td>38.95</td><td>34.00</td><td>44.40</td></tr>
+            <tr><td class="model">PandaGPT</td><td>58.50</td><td>64.25</td><td>62.07</td><td>65.25</td><td>39.13</td><td>47.16</td><td>38.33</td><td>47.21</td><td>35.07</td><td>50.77</td></tr>
+            <tr><td class="model">Video-ChatGPT</td><td>54.42</td><td>63.12</td><td>64.82</td><td>65.80</td><td>44.86</td><td>46.80</td><td>37.33</td><td>56.83</td><td>39.80</td><td>52.64</td></tr>
+            <tr><td class="model">VideoChat2</td><td>66.84</td><td>54.32</td><td>69.49</td><td>70.66</td><td>33.67</td><td>54.50</td><td>36.64</td><td>48.70</td><td>39.21</td><td>52.67</td></tr>
+            <tr><td class="model">LLaMA-VID</td><td>61.78</td><td>63.89</td><td>69.35</td><td>67.48</td><td>50.72</td><td>57.60</td><td>42.75</td><td>46.02</td><td>45.01</td><td>56.07</td></tr>
+            <tr><td class="model">VideoChat</td><td>65.13</td><td>63.61</td><td>69.52</td><td>72.14</td><td>48.73</td><td>57.30</td><td>41.11</td><td>48.38</td><td>44.52</td><td>56.71</td></tr>
+            <tr><td class="model">Chat-UniVi</td><td>54.53</td><td>63.18</td><td>68.15</td><td>66.36</td><td>57.62</td><td>65.67</td><td>45.61</td><td>52.37</td><td>48.00</td><td>57.94</td></tr>
+            <tr><td class="model">mPLUG-Owl</td><td>72.40</td><td>72.91</td><td>72.13</td><td>75.00</td><td>56.86</td><td>59.89</td><td>49.11</td><td>55.54</td><td>48.18</td><td>62.45</td></tr>
+            <tr><td class="model">AffectGPT</td><td>82.39</td><td>81.57</td><td>87.20</td><td>86.29</td><td>74.58</td><td>75.29</td><td>57.63</td><td>62.19</td><td>61.65</td><td>74.31</td></tr>
+            <tr><td class="model">AffectGPT-R1</td><td>78.78</td><td>79.07</td><td>85.91</td><td>85.85</td><td class="best">77.72</td><td class="best">85.29</td><td>61.09</td><td>67.42</td><td class="best">62.42</td><td>75.95</td></tr>
+            <tr class="ours"><td class="model">OmniOPSD (Ours)</td><td class="best">88.29</td><td class="best">88.12</td><td class="best">87.53</td><td class="best">87.94</td><td>76.32</td><td>85.27</td><td class="best">68.16</td><td class="best">79.84</td><td>56.24</td><td class="best">79.74</td></tr>
+
+            <tr class="group"><td colspan="11">Input modality: Audio, Video, Text</td></tr>
+            <tr><td class="model">PandaGPT</td><td>61.92</td><td>67.61</td><td>68.38</td><td>67.23</td><td>40.21</td><td>51.89</td><td>37.88</td><td>44.04</td><td>37.12</td><td>52.92</td></tr>
+            <tr><td class="model">R1-Omni</td><td>58.02</td><td>56.48</td><td>71.82</td><td>68.58</td><td>64.17</td><td>67.43</td><td>43.20</td><td>51.58</td><td>55.24</td><td>59.61</td></tr>
+            <tr><td class="model">Emotion-LLaMA</td><td>66.13</td><td>67.66</td><td>78.32</td><td>77.23</td><td>59.38</td><td>73.62</td><td>46.76</td><td>55.47</td><td>52.97</td><td>64.17</td></tr>
+            <tr><td class="model">Emotion-LLaMAv2</td><td>86.28</td><td>87.69</td><td>87.72</td><td>86.02</td><td>77.28</td><td>86.90</td><td>51.32</td><td>84.05</td><td>62.90</td><td>78.91</td></tr>
+            <tr><td class="model">AffectGPT</td><td>81.30</td><td>80.90</td><td>88.49</td><td>86.18</td><td>78.54</td><td>78.80</td><td>55.65</td><td>60.54</td><td>62.52</td><td>74.77</td></tr>
+            <tr><td class="model">AffectGPT-R1</td><td>79.39</td><td>79.24</td><td>88.25</td><td>84.97</td><td>84.32</td><td class="best">93.75</td><td>63.12</td><td>74.26</td><td class="best">68.05</td><td>79.48</td></tr>
+            <tr class="ours"><td class="model">OmniOPSD (Ours)</td><td class="best">90.06</td><td class="best">89.03</td><td class="best">90.76</td><td class="best">89.14</td><td class="best">85.79</td><td>92.43</td><td class="best">71.89</td><td class="best">89.09</td><td>59.52</td><td class="best">84.19</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        Main results on <b>MER-UniBench</b>. WAF for MOSI / MOSEI / SIMS / SIMS v2; HIT for MER23 / MER24 / MELD /
+        IEMOCAP; EW-F1 for OV-MERD+; <b>Mean</b> is the unweighted average. Best per column in
+        <b style="color:#e8792b;">orange</b>. Baselines reproduced from published MER-UniBench tables.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= Analysis ================= -->
+  <section class="section-omni" id="analysis">
+    <div class="wrap">
+      <div class="section-kicker">Analysis</div>
+      <h2 class="section-title">Training dynamics &amp; ablations</h2>
+      <div class="section-rule"></div>
+
+      <div class="figure-card">
+        <img src="static/images/training_dynamics.png" alt="Training dynamics comparing OmniOPSD and GRPO on Qwen2.5-Omni-3B across answer reward, format reward, and completion length." />
+      </div>
+      <p class="figure-caption">
+        <b>Training dynamics on Qwen2.5-Omni-3B.</b> Against outcome-only GRPO, OmniOPSD drives both the answer-accuracy
+        reward and the format reward up faster and higher. Its completion length grows then stabilizes rather than
+        collapsing &mdash; the model preserves reasoning behavior instead of degenerating into short, shallow answers.
+      </p>
+
+      <h3 class="section-title" style="font-size:1.25rem;margin-top:3rem;">CoT-style privileged context helps OPSD, not GRPO</h3>
+      <p class="figure-caption" style="margin-bottom:.2rem;">
+        In-domain macro-F1 with Qwen2.5-Omni-3B. The same generated CoT context is used <i>only</i> as teacher-side
+        privileged evidence.
+      </p>
+      <table class="mini">
+        <thead>
+          <tr><th>Method</th><th>MELD</th><th>MIntRec 2.0</th><th>IEMOCAP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">GRPO w/o CoT</td><td>0.6088</td><td>0.2982</td><td>0.2272</td></tr>
+          <tr><td class="name">GRPO w/ CoT</td>
+            <td>0.6093 <span class="up">&uarr;0.08%</span></td>
+            <td>0.2921 <span class="down">&darr;2.05%</span></td>
+            <td>0.2208 <span class="down">&darr;2.82%</span></td></tr>
+          <tr><td class="name">OmniOPSD w/o CoT</td><td>0.6289</td><td>0.3192</td><td>0.2254</td></tr>
+          <tr class="hl"><td class="name">OmniOPSD w/ CoT</td>
+            <td>0.6427 <span class="up">&uarr;2.19%</span></td>
+            <td>0.3248 <span class="up">&uarr;1.75%</span></td>
+            <td>0.2388 <span class="up">&uarr;5.94%</span></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note" style="margin-top:1.1rem;">
+        Generated rationales are never a target the student imitates. They help most as the <b>privileged context</b>
+        that conditions the local teacher scoring the student-generated tokens.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= BibTeX ================= -->
+  <section class="section-omni alt" id="bibtex">
+    <div class="wrap-narrow">
+      <div class="section-kicker">Cite</div>
+      <h2 class="section-title">BibTeX</h2>
+      <div class="section-rule"></div>
+      <div class="bibtex-card">
+        <button class="copy-btn" id="copyBtn" type="button"><i class="fas fa-copy"></i> Copy</button>
+<pre id="bibtex">@article{cheng2026omniopsd,
+  title   = {OmniOPSD: Rationale-Privileged On-Policy Self-Distillation
+             for Affective Computing},
+  author  = {Cheng, Zebang and Chen, Shuimu and Yang, Boxue and
+             Guan, Yuanshen and Chen, Jingyi and Lian, Zheng and
+             Peng, Xiaojiang and Ma, Fei and Cui, LaiZhong and Tian, Qi},
+  journal = {arXiv preprint arXiv:2606.15920},
+  year    = {2026},
+  url     = {https://omniopsd.github.io/}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer-omni">
+    <div class="wrap-narrow">
+      <div class="brand">OmniOPSD</div>
+      <p style="margin-top:.6rem;">
+        <a href="https://arxiv.org/abs/2606.15920" target="_blank" rel="noopener">arXiv</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/ZebangCheng/OmniOPSD" target="_blank" rel="noopener">Code</a> &nbsp;&middot;&nbsp;
+        <a href="https://omniopsd.github.io/" target="_blank" rel="noopener">Project page</a>
+      </p>
+      <p style="margin-top:1rem;font-size:.85rem;color:#7f98b6;">
+        Website template adapted from the
+        <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+        Content &copy; 2026 the OmniOPSD authors.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copyBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var text = document.getElementById('bibtex').innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+          setTimeout(function () { btn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
 </html>
